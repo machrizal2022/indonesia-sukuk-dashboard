@@ -1,0 +1,25 @@
+# Local R and RStudio sessions
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron*
+.Rprofile
+Rplots.pdf
+*.Rcheck/
+
+# Deployment settings, credentials and local notes
+rsconnect/
+.env
+.env.*
+*.pem
+*.key
+.local/
+
+# Rebuild the GADM boundaries locally on first launch.
+/gadm_data/
+
+# Operating system and office files
+.DS_Store
+Thumbs.db
+~$*
