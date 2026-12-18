@@ -1,6 +1,6 @@
 # Indonesia Sukuk Dashboard
 
-[**Open the live dashboard**](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/) · [Visual guide](#explore-the-dashboard) · [Run locally](#run-locally) · [Data and methods](#data-and-methods)
+[**Open the live dashboard**](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/) · [Video walkthrough](#video-walkthrough) · [Visual guide](#explore-the-dashboard) · [Run locally](#run-locally) · [Data and methods](#data-and-methods)
 
 Who holds Indonesian sukuk, and where does government sukuk funding go? This R Shiny dashboard explores those questions through two distinct sources of evidence. Monthly securities records describe the market and its investors. Project allocations show how Indonesia's government sukuk programme, *Surat Berharga Syariah Negara* (SBSN), directs funding across sectors and provinces.
 
@@ -9,6 +9,21 @@ The dashboard covers **January 2023 through December 2024**. It combines interac
 [![Monthly sukuk coverage rose from 367 to 450 distinct codes. Transportation accounted for 227 of 346 SBSN project records.](docs/market-snapshot.png)](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/)
 
 Across the 24 reporting dates, the dataset contains **935 distinct sukuk codes**. The monthly count rose from 367 to 450, an increase of 22.6%. Transportation accounted for **65.6% of SBSN project records**. This percentage measures the number of records. Use the dashboard's allocation charts to compare monetary values.
+
+## Video walkthrough
+
+[**Download the dashboard demo**](https://github.com/machrizal2022/indonesia-sukuk-dashboard/raw/refs/heads/main/docs/video/sukuk_dashboard.mp4) · MP4 · 1 min 8 sec · 30.2 MB
+
+Follow the recording from a market comparison to a province-level breakdown. The final sequence returns to the allocation view to compare corporate sukuk with the full market.
+
+| Time | What to look for |
+| --- | --- |
+| 0:00 | Compare bonds and sukuk by instrument and issuer sector. |
+| 0:18 | Select investor groups and switch between contract preferences and monthly holdings. |
+| 0:31 | Compare sector rankings across sukuk types. |
+| 0:37 | Change the forecast settings and compare the resulting prediction bands. |
+| 0:45 | Select a province to see how its project allocations change by year. |
+| 0:55 | Trace corporate sukuk through the sector breakdown and Sankey diagram. |
 
 ## Explore the dashboard
 
@@ -74,13 +89,13 @@ Change one window at a time and click **Generate Forecast** to see how the estim
 
 ### Geospatial analysis
 
-![SBSN allocations across 34 mapped provinces in 2023 and 2024, with Bangka Belitung highlighted](docs/provincial-allocations.png)
+![Live dashboard showing the 34-province allocation map, national sector totals and annual breakdown for 2023 and 2024](docs/screenshots/provinces.png)
 
 Darker provinces have higher recorded allocations for the selected sector. Hovering over **Bangka Belitung** shows **IDR 118.7 billion across two education projects**. The 2023 allocation was IDR 56.7 billion and the 2024 allocation was IDR 62.0 billion. Click the province to show its annual breakdown in the right-hand chart. Click again to return to all provinces.
 
 The national chart ranks sectors by **allocation amount**. Social leads with IDR 38.98 trillion across 26 records, while Transportation has IDR 18.72 trillion across 227 records. This explains why Transportation leads the opening figure by project count but ranks second by amount.
 
-The [geographic coverage notes](#reading-the-results) explain why national totals exceed the sum of mapped records.
+The [annotated map](docs/provincial-allocations.png) highlights Bangka Belitung. The [geographic coverage notes](#reading-the-results) explain why national totals exceed the sum of mapped records.
 
 ## Run locally
 
