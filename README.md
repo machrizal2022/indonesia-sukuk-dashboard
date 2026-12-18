@@ -1,6 +1,6 @@
 # Indonesia Sukuk Dashboard
 
-[**Open the live dashboard**](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/) · [Run locally](#run-locally) · [Data and methods](#data-and-methods)
+[**Open the live dashboard**](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/) · [Visual guide](#explore-the-dashboard) · [Run locally](#run-locally) · [Data and methods](#data-and-methods)
 
 Who holds Indonesian sukuk, and where does government sukuk funding go? This R Shiny dashboard explores those questions through two distinct sources of evidence. Monthly securities records describe the market and its investors. Project allocations show how Indonesia's government sukuk programme, *Surat Berharga Syariah Negara* (SBSN), directs funding across sectors and provinces.
 
@@ -12,13 +12,75 @@ Across the 24 reporting dates, the dataset contains **935 distinct sukuk codes**
 
 ## Explore the dashboard
 
-| View | Question | What to try |
-| --- | --- | --- |
-| Overview | How do sukuk compare with conventional bonds? | Select a security type, then open the instrument and issuer comparisons. |
-| Investor Profile | How do holdings vary across investor groups? | Switch between local and foreign holdings. Select a bubble to update the trend, project and contract (*akad*) charts. |
-| Sukuk Allocation | Which sectors appear in government and corporate sukuk holdings? | Follow the flows in the Sankey diagram, then compare sector values over time. |
-| Future Outlook | How sensitive is the projection to the model settings? | Select a project type, adjust the seasonal and trend windows, then choose **Generate Forecast**. |
-| Geospatial Analysis | Where are SBSN project allocations recorded? | Filter by sector and select a province to compare annual allocations with the national breakdown. |
+[Market overview](#market-overview) · [Investor profile](#investor-profile) · [Sukuk allocation](#sukuk-allocation) · [Future outlook](#future-outlook) · [Geospatial analysis](#geospatial-analysis)
+
+The first four views use securities and ownership records. The map uses a separate file of government project allocations. This distinction matters when comparing the **Government** category in the securities charts with individual projects on the map.
+
+### Market overview
+
+![Market overview showing the bond and sukuk shares alongside their cumulative monthly holdings](docs/screenshots/market.png)
+
+**Sukuk account for 25.1% of the combined holding values across all 24 reporting dates.** Conventional bonds account for the remaining 74.9%. The same security can appear in multiple months, so these shares describe the full reporting period.
+
+The blue and green lines add each month's holdings to the previous total. A line can keep rising even when the monthly balance falls. To compare monthly balances directly, use [the sector trend chart](#monthly-sector-trends). In the live app, **Comparison by Instrument** and **Top Issuer Sectors** open more detailed breakdowns.
+
+### Investor profile
+
+![Investor categories as bubbles, a local and foreign breakdown, and a monthly line chart for all investors](docs/screenshots/investors.png)
+
+**Local holdings account for 84.4% of the security counts in this view**, with foreign holdings at 15.6%. The largest bubbles are Other (15.81%), Individual (14.35%) and Financial Institution (11.33%). The bubbles and the ring both count recorded security codes. They cannot tell us how many distinct people invested or what share of the money each group held.
+
+The line chart measures **holding value**. With all investors selected, the series rises from 184.2 trillion in January 2023 to 253.0 trillion in December 2024, just below November's 256.1 trillion. Select **Foreign**, then click an investor bubble to compare that group's trend, project types and contract structures (*akad*). Click the same bubble again to clear the selection.
+
+### Sukuk allocation
+
+![Composition of sukuk holdings with all three instrument types selected](docs/screenshots/composition.png)
+
+**Government sukuk (SBSN) account for 72.4% of recorded sukuk holding values.** Corporate sukuk contribute 26.3% and Bank Indonesia's SUVBI instruments 1.35%. These rounded shares use sukuk alone as the denominator. The 25.1% in the overview uses both bonds and sukuk.
+
+#### From instruments to issuer sectors
+
+![Sankey diagram linking SBSN to government, SUVBI to financial institutions and corporate sukuk to several sectors](docs/screenshots/flows.png)
+
+Read the Sankey diagram from left to right. The width of each band represents the sum of recorded holdings for an instrument and issuer sector. SBSN connects to Government, while corporate sukuk span several sectors, with the widest corporate band leading to Financial. The chart classifies securities by issuer. To see how project allocations vary by province, use [Geospatial analysis](#geospatial-analysis).
+
+#### Monthly sector trends
+
+![Monthly sukuk balances by issuer sector, with government and financial holdings following different paths in late 2024](docs/screenshots/trends.png)
+
+The **Impact (Value Trend)** tab shows each reporting date separately. Government holdings fell from 197.64 trillion in November 2024 to 190.60 trillion in December, while financial holdings rose from 29.65 trillion to 31.75 trillion. This is an example of a monthly decline that the cumulative overview obscures. Click **Government** in the legend to see the smaller series more clearly.
+
+#### Sector ranking
+
+![Horizontal bars ranking the government, financial and materials sectors first, second and third by summed holdings](docs/screenshots/sectors.png)
+
+**Contribution by Sector** combines all reporting dates. Government represents 72.4% of the total, followed by Financial at 10.2% and Material at 5.0%. The government share matches the SBSN share because every SBSN record in the data maps to Government. Select **Corporate Sukuk** to examine the mix within corporate issuers.
+
+### Future outlook
+
+![STL and ARIMA projection with the all-project filter, seasonal window 7, trend window 11 and two shaded prediction intervals](docs/screenshots/forecast.png)
+
+With **All Project Type** selected and the windows set to **7** and **11**, the green line shows observations through December 2024. The blue line shows the model's monthly projections for 2025 and 2026. The darker band is the 80% prediction interval and the lighter outer band extends to 95%. The wider range near the end of 2026 signals greater uncertainty.
+
+| Date | Value in trillions | Change from December 2024 |
+| --- | ---: | ---: |
+| December 2024, observed | 261.21 | Baseline |
+| November 2026, projected | 275.53 | +5.5% |
+| December 2026, projected | 261.21 | 0.0% |
+
+> **Why the two cards differ.** The [growth calculation](server.R#L610-L619) uses the penultimate forecast month, November 2026. The blue value card uses December 2026. For this scenario, the end-to-end change over 24 months is **0.0%**. The chart's axis title says billions, while its tick labels and the value card use **T** for trillions.
+
+Change one window at a time and click **Generate Forecast** to see how the estimated pattern and interval widths respond.
+
+### Geospatial analysis
+
+![Provincial allocation map with a Bangka Belitung tooltip showing IDR 118.7 billion across two records, above the national and annual charts](docs/screenshots/provinces.png)
+
+Darker provinces have higher recorded allocations for the selected sector. Hovering over **Bangka Belitung** shows **IDR 118.7 billion across two education projects**. The 2023 allocation was IDR 56.7 billion and the 2024 allocation was IDR 62.0 billion. Click the province to show its annual breakdown in the right-hand chart. Click again to return to all provinces.
+
+The national chart ranks sectors by **allocation amount**. Social leads with IDR 38.98 trillion across 26 records, while Transportation has IDR 18.72 trillion across 227 records. This explains why Transportation leads the opening figure by project count but ranks second by amount.
+
+> The **API KEY REQUIRED** message in the screenshot comes from the background map provider. The province colours, legend and tooltip use the dashboard's own data. The [geographic coverage notes](#reading-the-results) explain why national totals exceed the sum of mapped records.
 
 ## Run locally
 
