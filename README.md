@@ -1,6 +1,6 @@
 # Indonesia Sukuk Dashboard
 
-[**Open the live dashboard**](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/) · [Run locally](#run-locally) · [Data and methods](#data-and-methods) · [Team](#team)
+[**Open the live dashboard**](https://machman.shinyapps.io/Indonesia_Sukuk_Insight_and_Forecast/) · [Run locally](#run-locally) · [Data and methods](#data-and-methods)
 
 Who holds Indonesian sukuk, and where does government sukuk funding go? This R Shiny dashboard explores those questions through two distinct sources of evidence. Monthly securities records describe the market and its investors. Project allocations show how Indonesia's government sukuk programme, *Surat Berharga Syariah Negara* (SBSN), directs funding across sectors and provinces.
 
@@ -81,15 +81,3 @@ Rscript docs/market-snapshot.R
 ```
 
 For deployment, launch the application locally first to build the map cache. Include the simplified map in your authorised deployment and leave the full GADM download out of the bundle. Keep publishing credentials outside the project.
-
-## Team
-
-**ITI5147 · Group 9 · Assignment 2B**
-
-| Contributor | Responsibilities |
-| --- | --- |
-| [Machrizal Perdana Putra](https://github.com/machrizal2022) | Led visual design and data storytelling. Framed the research questions, prepared data, built the initial R application structure and contributed to Shiny development, testing and documentation. |
-| Rama Muharam | Led application architecture and reactive programming. Implemented forecasting, geospatial integration and performance improvements. |
-| Kezia Florayn Magda | Led interface testing and quality assurance. Refined the user experience, accessibility and visual design, and contributed to Shiny development. |
-
-The team collaborated on design reviews, data validation and debugging.
