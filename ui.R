@@ -337,7 +337,8 @@ body <- dashboardBody(
             selected = "All Sectors"
           ),
           tags$hr(),
-          withSpinner(leafletOutput("indonesia_choropleth_map", height = "450px")),
+            tags$style("#indonesia_choropleth_map { background: #eaf4f8; }"),
+            withSpinner(leafletOutput("indonesia_choropleth_map", height = "450px")),
           tags$hr(),
           tags$h4("Tabs Overview:"),
           tags$ul(

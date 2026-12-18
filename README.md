@@ -74,13 +74,13 @@ Change one window at a time and click **Generate Forecast** to see how the estim
 
 ### Geospatial analysis
 
-![Provincial allocation map with a Bangka Belitung tooltip showing IDR 118.7 billion across two records, above the national and annual charts](docs/screenshots/provinces.png)
+![SBSN allocations across 34 mapped provinces in 2023 and 2024, with Bangka Belitung highlighted](docs/provincial-allocations.png)
 
 Darker provinces have higher recorded allocations for the selected sector. Hovering over **Bangka Belitung** shows **IDR 118.7 billion across two education projects**. The 2023 allocation was IDR 56.7 billion and the 2024 allocation was IDR 62.0 billion. Click the province to show its annual breakdown in the right-hand chart. Click again to return to all provinces.
 
 The national chart ranks sectors by **allocation amount**. Social leads with IDR 38.98 trillion across 26 records, while Transportation has IDR 18.72 trillion across 227 records. This explains why Transportation leads the opening figure by project count but ranks second by amount.
 
-> The **API KEY REQUIRED** message in the screenshot comes from the background map provider. The province colours, legend and tooltip use the dashboard's own data. The [geographic coverage notes](#reading-the-results) explain why national totals exceed the sum of mapped records.
+The [geographic coverage notes](#reading-the-results) explain why national totals exceed the sum of mapped records.
 
 ## Run locally
 
@@ -107,7 +107,7 @@ Start the application from the same directory.
 shiny::runApp()
 ```
 
-The first launch needs internet access and permission to write to the project folder. The app downloads the Indonesian province boundaries from GADM, simplifies them and caches the result in `gadm_data/indonesia_simple.rds`. Later launches reuse this file. Leaflet still needs internet access for the background map tiles.
+The first launch needs internet access and permission to write to the project folder. The app downloads the Indonesian province boundaries from GADM, simplifies them and caches the result in `gadm_data/indonesia_simple.rds`. Leaflet draws the map directly from these local boundaries on subsequent launches.
 
 ## Data and methods
 

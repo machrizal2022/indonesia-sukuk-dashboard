@@ -747,13 +747,11 @@ server <- function(input, output, session){
       spatial_data$Project_Portfolio_Size
     ) %>% lapply(HTML)
 
-    leaflet(spatial_data) %>%
-      addProviderTiles(
-        providers$CartoDB.Positron,
-        options = providerTileOptions(minZoom = 4, maxZoom = 10)
-      ) %>%
-      setView(lng = 118, lat = -2, zoom = 5) %>%
+    # Draw the province layer directly so the map works without a tile service.
+    leaflet(spatial_data, options = leafletOptions(minZoom = 2, maxZoom = 10, zoomSnap = 0.25)) %>%
+      fitBounds(lng1 = 94, lat1 = -12, lng2 = 142, lat2 = 7) %>%
       addPolygons(
+        group = "chor",
         fillColor = ~color_palette(Total_Investment),
         weight = 1.5,
         opacity = 1,
@@ -812,6 +810,7 @@ server <- function(input, output, session){
       clearControls() %>%
       clearGroup("chor") %>%
       addPolygons(
+        group = "chor",
         fillColor = ~color_palette(Total_Investment),
         weight = 1.5,
         opacity = 1,
